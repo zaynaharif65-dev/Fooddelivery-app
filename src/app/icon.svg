@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#111111"/>
+  <!-- Panda ears sitting atop the twin o's -->
+  <circle cx="17.5" cy="18.5" r="7.5" fill="#FFFFFF"/>
+  <circle cx="46.5" cy="18.5" r="7.5" fill="#FFFFFF"/>
+  <!-- Inner ear cutouts -->
+  <circle cx="17.5" cy="18.5" r="3.6" fill="#111111"/>
+  <circle cx="46.5" cy="18.5" r="3.6" fill="#111111"/>
+  <!-- Twin expressive lowercase "o" eyes / bowls -->
+  <circle cx="21" cy="34.5" r="11.5" fill="#FFFFFF"/>
+  <circle cx="43" cy="34.5" r="11.5" fill="#FFFFFF"/>
+  <!-- Tilted dark eye counters -->
+  <ellipse cx="22.2" cy="34.5" rx="5.2" ry="6.2" transform="rotate(-12 22.2 34.5)" fill="#111111"/>
+  <ellipse cx="41.8" cy="34.5" rx="5.2" ry="6.2" transform="rotate(12 41.8 34.5)" fill="#111111"/>
+  <!-- Bright gleam dots -->
+  <circle cx="20.6" cy="32.2" r="2" fill="#FFFFFF"/>
+  <circle cx="40.2" cy="32.2" r="2" fill="#FFFFFF"/>
+  <!-- Minimalist panda nose / smile accent -->
+  <path d="M29.4 45.2C29.4 44 30.6 43.2 32 43.2C33.4 43.2 34.6 44 34.6 45.2C34.6 46.6 33.1 48.2 32 48.2C30.9 48.2 29.4 46.6 29.4 45.2Z" fill="#FFFFFF"/>
+</svg>

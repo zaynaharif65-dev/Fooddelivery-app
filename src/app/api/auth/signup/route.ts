@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { signUpUser } from "@/lib/auth";
+import { getSiteUrl } from "@/lib/supabase/site-url";
 import { signupSchema } from "@/lib/validators";
 
 export async function POST(request: Request) {
@@ -13,7 +14,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const { user, error } = await signUpUser(parsed.data);
+    const emailRedirectTo = `${getSiteUrl(request)}/auth/callback?next=/`;
+    const { user, error } = await signUpUser({
+      ...parsed.data,
+      emailRedirectTo,
+    });
     if (error || !user) {
       return NextResponse.json(
         { error: error || "Could not create account." },

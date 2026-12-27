@@ -10,11 +10,13 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextUrl = searchParams.get("next") || "/";
+  const resetSuccess = searchParams.get("reset") === "success";
+  const urlError = searchParams.get("error") || "";
 
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [loading, setLoading] = React.useState(false);
-  const [error, setError] = React.useState("");
+  const [error, setError] = React.useState(urlError);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -55,6 +57,13 @@ function LoginForm() {
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          {resetSuccess && !error && (
+            <div className="rounded-xl border border-neutral-300 bg-neutral-100 px-3.5 py-2.5 text-xs font-medium text-[#111111]">
+              Your password has been updated. You can now log in with your new
+              password.
+            </div>
+          )}
+
           {error && (
             <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
               {error}
@@ -76,9 +85,17 @@ function LoginForm() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-700">
-              Password
-            </label>
+            <div className="mb-1.5 flex items-center justify-between">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-700">
+                Password
+              </label>
+              <Link
+                href="/forgot-password"
+                className="text-xs font-semibold text-neutral-600 underline-offset-2 hover:text-[#111111] hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
             <input
               type="password"
               required

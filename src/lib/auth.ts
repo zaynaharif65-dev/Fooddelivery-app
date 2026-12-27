@@ -111,6 +111,7 @@ export async function signUpUser(input: {
   password: string;
   phone?: string;
   default_address?: string;
+  emailRedirectTo?: string;
 }): Promise<{ user?: Profile; error?: string }> {
   const normalizedEmail = input.email.trim().toLowerCase();
 
@@ -121,6 +122,9 @@ export async function signUpUser(input: {
       password: input.password,
       options: {
         data: { full_name: input.full_name },
+        ...(input.emailRedirectTo
+          ? { emailRedirectTo: input.emailRedirectTo }
+          : {}),
       },
     });
     if (error || !data.user) {

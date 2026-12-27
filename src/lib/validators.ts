@@ -5,6 +5,23 @@ export const loginSchema = z.object({
   password: z.string().min(6, "Password must be at least 6 characters."),
 });
 
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email("Enter a valid email address."),
+});
+
+export const resetPasswordSchema = z
+  .object({
+    password: z
+      .string()
+      .min(6, "Password must be at least 6 characters.")
+      .max(100, "Password is too long."),
+    confirmPassword: z.string().min(6, "Please confirm your new password."),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
+
 export const signupSchema = z.object({
   full_name: z.string().trim().min(2, "Enter your full name.").max(80),
   email: z.string().trim().email("Enter a valid email address."),
